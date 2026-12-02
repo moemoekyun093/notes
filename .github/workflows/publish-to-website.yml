@@ -1,0 +1,50 @@
+# When notes are pushed, copy every <folder>/notes.pdf to the website
+# as assets/notes/<folder>.pdf, so moemoekyun093.github.io always serves the newest PDF.
+# Needs a repository secret WEBSITE_TOKEN: a fine-grained token with
+# Contents: Read and write on moemoekyun093/moemoekyun093.github.io.
+name: Publish PDFs to website
+
+on:
+  push:
+    branches: [main]
+    paths: ["**.pdf"]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out notes
+        uses: actions/checkout@v4
+        with:
+          path: notes
+
+      - name: Check out website
+        uses: actions/checkout@v4
+        with:
+          repository: moemoekyun093/moemoekyun093.github.io
+          token: ${{ secrets.WEBSITE_TOKEN }}
+          path: site
+
+      - name: Copy PDFs
+        run: |
+          mkdir -p site/assets/notes
+          for pdf in notes/*/notes.pdf; do
+            [ -f "$pdf" ] || continue
+            name=$(basename "$(dirname "$pdf")")
+            cp "$pdf" "site/assets/notes/$name.pdf"
+            echo "copied $name"
+          done
+
+      - name: Commit and push if changed
+        working-directory: site
+        run: |
+          git config user.name "Aditya Agrawal"
+          git config user.email "128774317+moemoekyun093@users.noreply.github.com"
+          git add assets/notes
+          if git diff --cached --quiet; then
+            echo "Website already up to date."
+          else
+            git commit -m "Update notes PDFs"
+            git push
+          fi
