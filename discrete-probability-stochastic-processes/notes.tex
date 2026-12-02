@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,microtype,hyperref,xcolor}
+\usepackage{styles}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\setlength{\emergencystretch}{3em}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{0398}{\ensuremath{\Theta}}
+\DeclareUnicodeCharacter{039B}{\ensuremath{\Lambda}}
+\DeclareUnicodeCharacter{03A0}{\ensuremath{\Pi}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{03A8}{\ensuremath{\Psi}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb R}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2209}{\ensuremath{\notin}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2295}{\ensuremath{\oplus}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2205}{\ensuremath{\varnothing}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\sqrt{}}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2225}{\ensuremath{\Vert}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_1}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{_2}}
+\DeclareUnicodeCharacter{2083}{\ensuremath{_3}}
+\DeclareUnicodeCharacter{2084}{\ensuremath{_4}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^1}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{2074}{\ensuremath{^4}}
+\DeclareUnicodeCharacter{02B3}{\ensuremath{^r}}
+\DeclareUnicodeCharacter{1D40}{\ensuremath{^{\mathsf T}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^\prime}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\newtheorem*{obsproposition}{Theorem}
+\newtheorem*{obsconjecture}{Conjecture}
+\usepackage{graphicx}
+\theoremstyle{definition}\newtheorem*{obsexample}{Example}\theoremstyle{plain}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]   % numbered, e.g. "Theorem 2.1"
+\newtheorem{lemma}[theorem]{Lemma}        % shares the theorem counter
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\begin{document}
+\section*{Discrete Probability}
+
+We study here the basic probabilistic toolkit. This often forms the basis for a number of larger results which we will see later down the line.
+
+\paragraph{Markov's Inequality:} Given a \emph{non-negative} random variable \(X\), we can upper bound the upper tail probabilities by 
+\[
+\mathbb{P}[X \geq t] \leq \frac{\EE[X]}{t} \quad \forall t \geq 0
+\] The great thing about the Markov's inequality that in order to use it, we just require access to the expectation \(\EE[X]\) of the r.v. Further if \(X\) is the sum of a some other random variables which may have arbitrary correlation, we can still use the Markov's inequality since the expectation is linear in its arguments.
+
+\paragraph{Chebyeshev's Inequality:} If we also have control over the variance of the r.v. then we can get stronger bounds on the deviation of \(X\) from its expected value. For \emph{any} r.v. \(X\), not necessarily non-negative, we have that
+\[
+\mbP[|X - \EE[X]| \geq t] \leq \frac{\Var(X)}{t^2}
+\]
+
+\paragraph{Sterling's Approximation:} This is an asymptotically equivalent estimate, and is extremely powerful to convert logs of factorials into something more manageable. Formally, we have that 
+\[
+n! \asymp \sqrt{2\pi n}\left(\tfrac n e \right)^n
+\]
+
+
+\section*{Percolation}
+\begin{definition}[Bond Percolation] For a graph \(G=(V,E)\) and a parameter \(p \in [0,1]\), (bond) percolation on \(G\) yields a random subgraph \(H=(V,F)\) with \(F \subseteq E\), where each edge \(e \in E\) is included in \(F\) independently with probability \(p\).
+    
+\end{definition}Such a model introduces a probability distribution on the graphs \(H=(V,F)\) we can draw from it. We now consider a simple model which concretely demonstrates bond percolation.
+
+We now also introduce a simple approximation
+\[
+\binom{n}{k} \approx \exp \left(H_e(\tfrac k n) n \right)
+\]
+
+
+\end{document}

@@ -1,0 +1,79 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles}
+
+% Packages these commands depend on
+\RequirePackage{amsmath}   % \operatorname, \boldsymbol, \substack
+\RequirePackage{amssymb}   % \mathbb, \mathfrak, \curvearrowright
+
+% Math Calligraphic Commands
+\newcommand{\mcA}{\mathcal{A}}
+\newcommand{\mcB}{\mathcal{B}}
+\newcommand{\mcC}{\mathcal{C}}
+\newcommand{\mcD}{\mathcal{D}}
+\newcommand{\mcE}{\mathcal{E}}
+\newcommand{\mcF}{\mathcal{F}}
+\newcommand{\mcG}{\mathcal{G}}
+\newcommand{\mcH}{\mathcal{H}}
+\newcommand{\mcL}{\mathcal{L}}
+\newcommand{\mcM}{\mathcal{M}}
+\newcommand{\mcN}{\mathcal{N}}
+\newcommand{\mcO}{\mathcal{O}}
+\newcommand{\mcP}{\mathcal{P}}
+\newcommand{\mcQ}{\mathcal{Q}}
+\newcommand{\mcR}{\mathcal{R}}
+\newcommand{\mcS}{\mathcal{S}}
+\newcommand{\mcT}{\mathcal{T}}
+\newcommand{\mcY}{\mathcal{Y}}
+
+% Math Blackboard Commands
+\newcommand{\mbA}{\mathbb{A}}
+\newcommand{\mbC}{\mathbb{C}}
+\newcommand{\mbF}{\mathbb{F}}
+\newcommand{\mbG}{\mathbb{G}}
+\newcommand{\mbI}{\mathbb{I}}
+\newcommand{\mbK}{\mathbb{K}}
+\newcommand{\mbN}{\mathbb{N}}
+\newcommand{\mbP}{\mathbb{P}}
+\newcommand{\mbQ}{\mathbb{Q}}
+\newcommand{\mbR}{\mathbb{R}}
+\newcommand{\mbZ}{\mathbb{Z}}
+\newcommand{\EE}{\mathbb{E}}
+
+% Math Fraktur Commands
+\newcommand{\mfg}{\mathfrak{g}}
+\newcommand{\mfh}{\mathfrak{h}}
+\newcommand{\mfB}{\mathfrak{B}}
+\newcommand{\mfS}{\mathfrak{S}}
+
+
+% Bold vectors
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\bz}{\mathbf{z}}
+\newcommand{\bmu}{\boldsymbol{\mu}}
+\newcommand{\bsigma}{\boldsymbol{\sigma}}
+
+% Operators
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\divg}{div}
+\DeclareMathOperator{\opD}{D}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\img}{img}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\Sym}{\mathrm{Sym}}
+
+% Misc
+\newcommand{\vect}[1]{\overrightarrow{#1}}
+\newcommand{\angled}[1]{\langle #1 \rangle}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\newcommand{\ubrace}[2]{\underbrace{#1}_{\substack{#2}}}
+\newcommand{\obrace}[2]{\overbrace{#1}^{\substack{#2}}}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\newcommand{\acts}{\curvearrowright}
+
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Corr}{Corr}
+
+\endinput
